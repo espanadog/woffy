@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+/* Sistema de diseño de WOFFY. Los colores salen del briefing de marca. */
+@theme {
+  --font-sans: 'Manrope Variable', 'Inter', system-ui, sans-serif;
+
+  --color-forest: #315b4b;
+  --color-forest-deep: #23443a;
+  --color-sage: #dce9df;
+  --color-cream: #f5e9d7;
+  --color-paper: #f7f7f2;
+  --color-ink: #202720;
+  --color-muted: #737b74;
+  /* Variante del texto secundario que cumple contraste AA en tamaños pequeños. */
+  --color-soft: #5c645d;
+  --color-line: #e3e5dc;
+  --color-danger: #a8423a;
+  --color-danger-bg: #f8e9e6;
+  --color-warn: #7d5310;
+  --color-warn-bg: #fbeed3;
+
+  --radius-control: 14px;
+  --radius-card: 22px;
+  --shadow-card: 0 1px 2px rgb(32 39 32 / 0.04), 0 10px 30px -14px rgb(32 39 32 / 0.16);
+  --shadow-float: 0 24px 60px -24px rgb(22 45 37 / 0.45);
+}
+
+/* Barra inferior de móvil y zonas seguras del dispositivo. En escritorio no hay barra. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --bottom-bar: calc(57px + env(safe-area-inset-bottom, 0px));
+  @media (width >= 64rem) {
+    --bottom-bar: 0px;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-block: 88px calc(var(--bottom-bar) + 12px);
+  }
+  body {
+    padding: var(--safe-top) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Tapa la franja de la barra de estado cuando el contenido se desplaza por debajo. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 45;
+    height: var(--safe-top);
+    background: var(--color-paper);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    font-weight: 700;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-forest) 55%, white);
+    outline-offset: 2px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 64rem) {
+    padding-inline: 32px;
+  }
+}
+@utility display-title {
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+}
+@utility section-title {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@utility sheet-in {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@utility overlay-in {
+  animation: overlay-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mapa: MapLibre con la tipografía y los colores de WOFFY. */
+.woffy-map.maplibregl-map {
+  position: absolute;
+  background: #cfe0dc;
+  font-family: var(--font-sans);
+}
+.woffy-map .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--color-forest);
+  outline-offset: -4px;
+}
+.woffy-map .maplibregl-ctrl-attrib {
+  border-top-left-radius: 8px;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--color-soft);
+  font-size: 11px;
+}
